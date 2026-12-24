@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ريستون ستي | Reston City RP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* === ضع روابط صور ريستون ستي الحقيقية هنا بين علامتي التنصيص === */
+      --hero-bg-image: linear-gradient(180deg, rgba(16, 6, 30, 0.72), rgba(11, 4, 22, 0.96));
+      --rp-card-bg: linear-gradient(135deg, rgba(108, 43, 217, 0.35), rgba(17, 7, 32, 0.95));
+
+      --bg-main: #0b0416;
+      --bg-card: #150926;
+      --bg-card-hover: #1e0d36;
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --border: rgba(167, 139, 250, 0.2);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94%, 1180px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(17, 7, 32, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: 0.2s;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(124, 58, 237, 0.2);
+    }
+
+    .brand-pill {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 20px 80px;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(124, 58, 237, 0.35), transparent 55%),
+        var(--hero-bg-image);
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+      text-shadow: 0 0 35px rgba(124, 58, 237, 0.65);
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 0 28px rgba(124, 58, 237, 0.55);
+      transition: 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 38px rgba(147, 51, 234, 0.8);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      border-radius: 10px;
+      border: 1px solid var(--primary-light);
+      color: var(--primary-light);
+      font-weight: 700;
+      background: transparent;
+      transition: 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(124, 58, 237, 0.2);
+      color: #fff;
+    }
+
+    /* Sections */
+    .section {
+      width: min(92%, 1140px);
+      margin: 0 auto;
+      padding: 85px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      color: var(--primary-light);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 48px;
+      font-size: 1.02rem;
+    }
+
+    /* Server Card (Reston RP Only) */
+    .server-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 64px 36px;
+      background-image: var(--rp-card-bg);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .server-card h3 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .server-card p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    /* Streams Box */
+    .streams-box {
+      text-align: center;
+      padding: 50px 24px;
+      border-radius: 20px;
+      background: rgba(21, 9, 38, 0.65);
+      border: 1px solid var(--border);
+    }
+
+    .streams-box p {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* Feature Rows (01, 02, 03) */
+    .feature-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    .feature-visual {
+      height: 250px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 30% 70%, rgba(124, 58, 237, 0.45), rgba(17, 7, 32, 0.95));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--primary-light);
+      text-shadow: 0 0 30px rgba(124, 58, 237, 0.7);
+    }
+
+    .feature-content {
+      position: relative;
+      padding: 12px;
+    }
+
+    .feature-num {
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(167, 139, 250, 0.14);
+      margin-bottom: -18px;
+    }
+
+    .feature-content h3 {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .feature-content p {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      font-size: 1.02rem;
+    }
+
+    /* Rules Accordion */
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .rule-item {
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.18), rgba(21, 9, 38, 0.95));
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .rule-header {
+      width: 100%;
+      padding: 18px 24px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .rule-header:hover {
+      background: rgba(124, 58, 237, 0.12);
+    }
+
+    .rule-icon {
+      color: var(--primary-light);
+      font-size: 1.2rem;
+      transition: transform 0.25s;
+    }
+
+    .rule-item.active .rule-icon {
+      transform: rotate(180deg);
+    }
+
+    .rule-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .rule-item.active .rule-body {
+      max-height: 300px;
+      padding: 0 24px 18px;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(180deg, #1b0b33, #0f051e);
+      border-top: 1px solid var(--border);
+      padding: 64px 20px 36px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      width: min(92%, 1140px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 36px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary-light);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(167, 139, 250, 0.12);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        border-radius: 18px;
+        justify-content: center;
+        padding: 10px 12px;
+      }
+      .hero {
+        padding-top: 170px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-group">
+      <a href="#rules" class="nav-link">القوانين</a>
+      <a href="https://discord.gg/ew9zp9Pyv" target="_blank" class="nav-link">تقديم وظيفة</a>
+      <a href="https://discord.gg/ew9zp9Pyv" target="_blank" class="nav-link">المتجر</a>
+    </div>
+
+    <a href="#home" class="brand-pill">Reston City RP</a>
+
+    <div class="nav-group">
+      <a href="#about" class="nav-link">من نحن</a>
+      <a href="#streams" class="nav-link">البثوث</a>
+      <a href="https://discord.gg/ew9zp9Pyv" target="_blank" class="nav-link">الديسكورد</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <h1>ريستون ستي</h1>
+    <p>حياكم الله في سيرفر ريستون ستي المتخصص في الرول بلاي. نحاول جاهدين تقديم أفضل تجربة للرول بلاي في الشرق الأوسط. انضم إلينا الآن وعِش حياتك كما تريد.</p>
+    <a href="https://discord.gg/ew9zp9Pyv" target="_blank" class="btn-primary">انضم إلى الديسكورد</a>
+  </section>
+
+  <!-- Server Section (Reston RP Only) -->
+  <section class="section">
+    <h2 class="section-title">سيرفر <span>ريستون ستي</span></h2>
+    <p class="section-subtitle">تجربة رول بلاي متكاملة للعمق والقصة والواقعية، ومجتمع نابض بالحياة يجمع اللاعبين تحت سقف واحد.</p>
+
+    <div class="server-card">
+      <h3>ريستون ستي RP</h3>
+      <p>سيرفر ريستون ستي المتخصص في الرول بلاي الواقعي، شخصيات متعمقة، قصص مترابطة، ونظام وظائف وعصابات متكامل.</p>
+      <a href="https://discord.gg/ew9zp9Pyv" target="_blank" class="btn-primary">دخول السيرفر عبر الديسكورد</a>
+    </div>
+  </section>
+
+  <!-- Live Streams -->
+  <section id="streams" class="section">
+    <h2 class="section-title">البثوث المباشرة</h2>
+    <p class="section-subtitle">تابع أفضل البثوث المباشرة لأحداث مميزة داخل ريستون ستي.</p>
+    <div class="streams-box">
+      <p>لا يوجد بث مباشر حالياً</p>
+      <a href="https://discord.gg/ew9zp9Pyv" target="_blank" class="btn-outline">عرض الكل في الديسكورد</a>
+    </div>
+  </section>
+
+  <!-- Community Features -->
+  <section id="about" class="section">
+    <h2 class="section-title">مجتمع <span>ريستون ستي</span></h2>
+    <p class="section-subtitle">مجتمع حيوي يجمع بين اللاعبين والمؤثرين والمشاهدين، مما يخلق بيئة تفاعلية وغنية بالمتعة والتواصل.</p>
+
+    <div class="feature-row">
+      <div class="feature-visual">i</div>
+      <div class="feature-content">
+        <div class="feature-num">01</div>
+        <h3>من نحن</h3>
+        <p>"ريستون ستي" هو سيرفر فايف إم مخصص للاعبين العرب، يهدف إلى تقديم تجربة رول بلاي استثنائية وممتعة للجميع.</p>
+        <a href="https://discord.gg/ew9zp9Pyv" target="_blank" class="btn-outline">اكتشف المزيد</a>
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-content">
+        <div class="feature-num">02</div>
+        <h3>القوانين</h3>
+        <p>القوانين تهدف إلى ضمان المتعة والاحترام بين اللاعبين، مع تنظيم سير اللعبة بطريقة عادلة وشفافة.</p>
+        <a href="#rules" class="btn-outline">الاطلاع على القوانين</a>
+      </div>
+      <div class="feature-visual">⚖</div>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-visual">🎧</div>
+      <div class="feature-content">
+        <div class="feature-num">03</div>
+        <h3>اتصل بنا</h3>
+        <p>يمكنك التواصل معنا والدعم الفني مباشرة عن طريق سيرفر الديسكورد الرسمي الخاص بريستون ستي.</p>
+        <a href="https://discord.gg/ew9zp9Pyv" target="_blank" class="btn-outline">الدخول إلى الديسكورد</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules Accordion -->
+  <section id="rules" class="section">
+    <h2 class="section-title">الـقـوانـيـن</h2>
+    <p class="section-subtitle">يرجى قراءة والالتزام بقوانين سيرفر ريستون ستي لضمان أفضل تجربة للجميع.</p>
+
+    <div class="rules-list">
+      <div class="rule-item">
+        <button class="rule-header">قوانين الحياة الجديدة - NLR <span class="rule-icon">⌄</span></button>
+        <div class="rule-body">عندما تفقد شخصيتك الوعي وتنتقل للمستشفى، يُمنع تذكر آخر موقف أو العودة لمكان الحادثة أو الانتقام من الأشخاص الذين تسببوا في ذلك.</div>
+      </div>
+
+      <div class="rule-item">
+        <button class="rule-header">الباور جيمنج - PowerGaming <span class="rule-icon">⌄</span></button>
+        <div class="rule-body">استخدام أساليب غير واقعية أو إجبار لاعب آخر على سيناريو دون إعطائه فرصة عادلة للتفاعل والرد يُعد مخالفة صريحة.</div>
+      </div>
+
+      <div class="rule-item">
+        <button class="rule-header">الخوف على الحياة - NVL <span class="rule-icon">⌄</span></button>
+        <div class="rule-body">يجب تقدير حياة شخصيتك في جميع الأوقات، والتجاوب بواقعية مع التهديد المباشر أو الأسلحة دون استهتار.</div>
+      </div>
+
+      <div class="rule-item">
+        <button class="rule-header">الميتا جيمنج - Metagaming <span class="rule-icon">⌄</span></button>
+        <div class="rule-body">يُمنع استخدام أي معلومات حصلت عليها من خارج اللعبة (مثل البثوث أو الديسكورد) داخل سيناريوهات الرول بلاي.</div>
+      </div>
+
+      <div class="rule-item">
+        <button class="rule-header">القتل العشوائي - RDM <span class="rule-icon">⌄</span></button>
+        <div class="rule-body">يُمنع الاعتداء على أي لاعب أو قتله دون سبب واضح وسيناريو رول بلاي متكامل ومفهوم بين الطرفين.</div>
+      </div>
+
+      <div class="rule-item">
+        <button class="rule-header">القوانين العامة <span class="rule-icon">⌄</span></button>
+        <div class="rule-body">الاحترام المتبادل واجب بين جميع الأعضاء. يُمنع السب أو التنمر أو استخدام الثغرات والبرمجيات المخالفة.</div>
+      </div>
+
+      <div class="rule-item">
+        <button class="rule-header">قوانين الشرطة والإسعاف والعصابات <span class="rule-icon">⌄</span></button>
+        <div class="rule-body">تجدون التفاصيل الكاملة لقوانين القطاعات المعتمدة (الشرطة، الإسعاف، العصابات، العدل، والإجرام) في رومات القوانين داخل الديسكورد.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>ريستون ستي | RESTON CITY</h4>
+        <p>مجتمع رول بلاي عربي على FiveM. شخصيات متعمقة، قصص مترابطة، ومجتمع نابض بالحياة ينتظرك.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>تصفح</h4>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">من نحن</a>
+        <a href="#streams">البثوث</a>
+        <a href="#rules">القوانين</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>المجتمع</h4>
+        <a href="https://discord.gg/ew9zp9Pyv" target="_blank">تقديم وايت لست</a>
+        <a href="https://discord.gg/ew9zp9Pyv" target="_blank">تقديم الوظائف</a>
+        <a href="https://discord.gg/ew9zp9Pyv" target="_blank">المتجر</a>
+        <a href="https://discord.gg/ew9zp9Pyv" target="_blank">الديسكورد</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>انضم إلينا</h4>
+        <p>انضم إلى سيرفر الديسكورد الخاص بنا وكن جزءاً من التجربة.</p>
+        <a href="https://discord.gg/ew9zp9Pyv" target="_blank" class="btn-primary" style="margin-top:10px; padding:10px 20px; font-size:0.95rem;">انضم للديسكورد</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 ريستون ستي (Reston City) - جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.rule-header').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
